@@ -1,5 +1,6 @@
 {
 	"name": "example-trpc",
+	"version": "1.0.0",
 	"description": "An example on how to use tRPC together with TanStack React Query",
 	"license": "MIT",
 	"type": "module",
@@ -12,6 +13,7 @@
 		"build": "esbuild src/client/index.tsx --bundle --format=esm --outfile=build/index.js --sourcemap --target=es2024 --minify && cp src/public/* build",
 		"watch": "pnpm run build && esbuild src/client/index.tsx --bundle --format=esm --outfile=build/index.js --sourcemap --target=es2024 --watch",
 		"start": "node src/server/index.ts",
+		"release": "release-it",
 		"verify": "pnpm run typecheck && pnpm run lint && pnpm run knip && pnpm run format:check && pnpm run build"
 	},
 	"dependencies": {
@@ -26,6 +28,7 @@
 		"zod": "4.6.7"
 	},
 	"devDependencies": {
+		"@release-it/conventional-changelog": "12.0.2",
 		"@types/express": "5.0.6",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
@@ -36,6 +39,7 @@
 		"oxfmt": "0.85.0",
 		"oxlint": "1.100.0",
 		"oxlint-tsgolint": "7.1.2000",
+		"release-it": "21.3.0",
 		"typescript": "7.1.2"
 	},
 	"engines": {
