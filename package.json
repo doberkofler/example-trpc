@@ -1,34 +1,44 @@
 {
 	"name": "example-trpc",
-	"type": "module",
 	"description": "An example on how to use tRPC together with TanStack React Query",
 	"license": "MIT",
+	"type": "module",
 	"scripts": {
-		"build": "esbuild src/client/index.tsx --bundle --format=esm --outfile=build/index.js --sourcemap --target=es2020 --minify && cp src/public/* build",
-		"watch": "esbuild src/client/index.tsx --bundle --format=esm --outfile=build/index.js --sourcemap --target=es2020 --watch && cp src/public/* build",
-		"lint": "prettier --check . && eslint . && tsc --noEmit",
-		"start": "node --experimental-transform-types src/server/index.ts"
+		"typecheck": "tsc --noEmit",
+		"lint": "oxlint",
+		"format": "oxfmt --write",
+		"format:check": "oxfmt --check",
+		"knip": "knip",
+		"build": "esbuild src/client/index.tsx --bundle --format=esm --outfile=build/index.js --sourcemap --target=es2024 --minify && cp src/public/* build",
+		"watch": "pnpm run build && esbuild src/client/index.tsx --bundle --format=esm --outfile=build/index.js --sourcemap --target=es2024 --watch",
+		"start": "node src/server/index.ts",
+		"verify": "pnpm run typecheck && pnpm run lint && pnpm run knip && pnpm run format:check && pnpm run build"
 	},
 	"dependencies": {
-		"@tanstack/react-query": "5.71.10",
-		"@trpc/client": "11.0.2",
-		"@trpc/server": "11.0.2",
-		"@trpc/tanstack-react-query": "11.0.2",
-		"@types/debug": "4.1.12",
-		"@types/express": "5.0.1",
-		"@types/node": "22.14.0",
-		"@types/react": "19.1.0",
-		"@types/react-dom": "19.1.1",
-		"debug": "4.4.0",
-		"esbuild": "0.25.2",
-		"eslint": "9.23.0",
-		"express": "5.1.0",
-		"prettier": "3.5.3",
-		"react": "19.1.0",
-		"react-dom": "19.1.0",
-		"superjson": "2.2.2",
-		"typescript": "5.8.3",
-		"typescript-eslint": "8.29.0",
-		"zod": "3.24.2"
+		"@tanstack/react-query": "5.109.0",
+		"@trpc/client": "11.37.2",
+		"@trpc/server": "11.37.2",
+		"@trpc/tanstack-react-query": "11.37.2",
+		"express": "5.3.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"superjson": "2.2.7",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@types/express": "5.0.6",
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"esbuild": "0.28.2",
+		"eslint-plugin-regexp": "3.3.3",
+		"knip": "6.59.0",
+		"oxfmt": "0.85.0",
+		"oxlint": "1.100.0",
+		"oxlint-tsgolint": "7.1.2000",
+		"typescript": "7.1.2"
+	},
+	"engines": {
+		"node": ">=26"
 	}
 }

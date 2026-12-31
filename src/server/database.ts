@@ -1,5 +1,5 @@
 export class Database {
-	private users: string[] = ['Jon', 'Jane'];
+	private readonly users: string[] = ['Jon', 'Jane'];
 
 	public get(): string[] {
 		return this.users;

@@ -1,18 +1,16 @@
-import {initTRPC, TRPCError} from '@trpc/server';
-import * as trpcExpress from '@trpc/server/adapters/express';
+import {initTRPC} from '@trpc/server';
+import {type CreateExpressContextOptions} from '@trpc/server/adapters/express';
 import superjson from 'superjson';
 import {type Database} from './database.ts';
 
-export {TRPCError};
+type Context = {
+	req: CreateExpressContextOptions['req'];
+	res: CreateExpressContextOptions['res'];
+	database: Database;
+};
 
-export const createContext = ({req, res}: trpcExpress.CreateExpressContextOptions, database: Database) => ({
-	req,
-	res,
-	database,
-});
-type Context = Awaited<ReturnType<typeof createContext>>;
+export const createContext = ({req, res}: CreateExpressContextOptions, database: Database): Context => ({req, res, database});
 
-const t = initTRPC.context<Context>().create({transformer: superjson});
+const {router, procedure} = initTRPC.context<Context>().create({transformer: superjson});
 
-export const router = t.router;
-export const publicProcedure = t.procedure;
+export {procedure as publicProcedure, router};

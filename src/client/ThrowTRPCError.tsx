@@ -1,18 +1,10 @@
-import React from 'react';
-import {useTRPC, useQuery} from './trpc.ts';
+import {type JSX} from 'react';
 import {ErrorDisplay} from './ErrorDisplay';
+import {useQuery, useTRPC} from './trpc';
 
-export const ThrowTRPCError = (): React.JSX.Element | null => {
+export const ThrowTRPCError = (): JSX.Element | null => {
 	const trpc = useTRPC();
-	const {error, data} = useQuery(trpc.throwTRPCError.queryOptions());
+	const {error} = useQuery(trpc.throwTRPCError.queryOptions());
 
-	if (error) {
-		return <ErrorDisplay error={error} />;
-	}
-
-	return data ? (
-		<div className="block">
-			<pre>{JSON.stringify(data, null, ' ')}</pre>
-		</div>
-	) : null;
+	return error ? <ErrorDisplay error={error} /> : null;
 };

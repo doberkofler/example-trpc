@@ -1,47 +1,30 @@
-import React, {useState} from 'react';
+import {type JSX, StrictMode} from 'react';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
-import {TRPCProvider, client} from './trpc';
 import {Test} from './Test';
+import {TRPCProvider, client} from './trpc';
 
-function makeQueryClient() {
-	return new QueryClient({
-		/*
-		defaultOptions: {
-			queries: {
-				// With SSR, we usually want to set some default staleTime
-				// above 0 to avoid refetching immediately on the client
-				staleTime: 60 * 1000,
-			},
-		},
-		*/
-	});
-}
-let browserQueryClient: QueryClient | undefined = undefined;
-function getQueryClient() {
+const makeQueryClient = (): QueryClient => new QueryClient();
+
+let browserQueryClient: QueryClient | undefined;
+
+const getQueryClient = (): QueryClient => {
 	if (typeof window === 'undefined') {
-		// Server: always make a new query client
 		return makeQueryClient();
-	} else {
-		// Browser: make a new query client if we don't already have one
-		// This is very important, so we don't re-make a new client if React
-		// suspends during the initial render. This may not be needed if we
-		// have a suspense boundary BELOW the creation of the query client
-		browserQueryClient ??= makeQueryClient();
-		return browserQueryClient;
 	}
-}
+	browserQueryClient ??= makeQueryClient();
+	return browserQueryClient;
+};
 
-export const App = (): React.JSX.Element => {
+export const App = (): JSX.Element => {
 	const queryClient = getQueryClient();
-	const [trpcClient] = useState(() => client);
 
 	return (
-		<React.StrictMode>
+		<StrictMode>
 			<QueryClientProvider client={queryClient}>
-				<TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
+				<TRPCProvider trpcClient={client} queryClient={queryClient}>
 					<Test />
 				</TRPCProvider>
 			</QueryClientProvider>
-		</React.StrictMode>
+		</StrictMode>
 	);
 };

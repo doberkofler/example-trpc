@@ -1,5 +1,6 @@
-import {publicProcedure, TRPCError} from './trpc.ts';
+import {TRPCError} from '@trpc/server';
 import {z} from 'zod';
+import {publicProcedure} from './trpc.ts';
 
 export const getUsers = publicProcedure.query((opts) => {
 	const {ctx} = opts;
@@ -13,7 +14,7 @@ export const addUser = publicProcedure.input(z.string()).mutation((opts) => {
 	ctx.database.add(input);
 });
 
-export const invalidParameter = publicProcedure.input(z.string()).query(() => '');
+export const invalidParameter = publicProcedure.input(z.string().min(1)).query(() => '');
 
 export const throwError = publicProcedure.query(() => {
 	throw new Error('throwError');

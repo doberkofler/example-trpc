@@ -2,9 +2,13 @@
 
 # Install
 
-- npm i
-- npm run build
+- `pnpm install`
+- `pnpm run build`
 
 # Run
 
-- npm run start
+- `pnpm run start`
+
+# Verify
+
+- `pnpm run verify`

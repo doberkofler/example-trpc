@@ -1,5 +1,5 @@
-import express from 'express';
 import path from 'node:path';
+import express from 'express';
 import {Database} from './database.ts';
 import {trpcExpressMiddleware} from './router.ts';
 
@@ -8,9 +8,9 @@ const app = express();
 const port = 3000;
 
 // Request logger
-app.use((req, res, next) => {
+app.use((req, _res, next) => {
 	const now = new Date().toISOString();
-	console.log(`[${now}] ${req.method} ${req.originalUrl}`);
+	process.stdout.write(`[${now}] ${req.method} ${req.originalUrl}\n`);
 	next();
 });
 
@@ -30,10 +30,10 @@ app.use('/', express.static(path.resolve('build')));
 
 // Catch all 404 - Route not found
 app.use((req, res) => {
-	console.error(`Not Found: ${req.originalUrl}`);
+	process.stderr.write(`Not Found: ${req.originalUrl}\n`);
 	res.status(404).send('Not Found');
 });
 
 app.listen(port, () => {
-	console.log(`Server running at http://localhost:${port}`);
+	process.stdout.write(`Server running at http://localhost:${port}\n`);
 });

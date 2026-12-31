@@ -1,33 +1,16 @@
-import React, {useState, useRef} from 'react';
-import {useTRPC, useQuery, useMutation} from './trpc.ts';
-import {InvalidParameter} from './InvalidParameter.tsx';
-import {ThrowError} from './ThrowError.tsx';
-import {ThrowTRPCError} from './ThrowTRPCError.tsx';
+import {type JSX, useRef, useState} from 'react';
+import {SimulatedError} from './SimulatedError';
+import {useMutation, useQuery, useTRPC} from './trpc';
 
-export type errorType = 'invalidParameter' | 'throwError' | 'throwTRPCError';
-const errors: {value: errorType; title: string}[] = [
+type ErrorSelection = 'invalidParameter' | 'throwError' | 'throwTRPCError';
+
+const errors: readonly {value: ErrorSelection; title: string}[] = [
 	{value: 'invalidParameter', title: 'Invalid parameter'},
 	{value: 'throwError', title: 'Throw error'},
 	{value: 'throwTRPCError', title: 'Throw tRPC error'},
 ];
 
-const Error = ({error}: {error: string}): React.JSX.Element | null => {
-	switch (error as errorType) {
-		case 'invalidParameter':
-			return <InvalidParameter />;
-
-		case 'throwError':
-			return <ThrowError />;
-
-		case 'throwTRPCError':
-			return <ThrowTRPCError />;
-
-		default:
-			return null;
-	}
-};
-
-export const Test = (): React.JSX.Element => {
+export const Test = (): JSX.Element => {
 	const [username, setUsername] = useState('');
 	const [selection, setSelection] = useState('');
 	const selectRef = useRef<HTMLSelectElement>(null);
@@ -42,11 +25,15 @@ export const Test = (): React.JSX.Element => {
 		}),
 	);
 
-	const handleAddUsers = () => {
+	const handleAddUsers = (): void => {
 		if (username.length > 0) {
 			mutate(username);
 			setUsername('');
 		}
+	};
+
+	const handleSimulateError = (): void => {
+		setSelection(selectRef.current?.value ?? '');
 	};
 
 	if (error) {
@@ -57,26 +44,34 @@ export const Test = (): React.JSX.Element => {
 		<div>
 			<div className="paper">
 				<h3>List of users</h3>
-				{data?.map((e, i) => <div key={i}>{e}</div>)}
+				{data?.map((entry) => (
+					<div key={entry}>{entry}</div>
+				))}
 			</div>
 			<div className="paper">
-				<input type="text" value={username} onChange={(e) => setUsername(e.target.value)} />
-				<button style={{marginLeft: 10}} onClick={() => handleAddUsers()}>
+				<input
+					type="text"
+					value={username}
+					onChange={(event) => {
+						setUsername(event.target.value);
+					}}
+				/>
+				<button type="button" className="with-margin" onClick={handleAddUsers}>
 					Add user
 				</button>
 			</div>
 			<div className="paper">
 				<select ref={selectRef}>
-					{errors.map((e) => (
-						<option key={e.value} value={e.value}>
-							{e.title}
+					{errors.map((entry) => (
+						<option key={entry.value} value={entry.value}>
+							{entry.title}
 						</option>
 					))}
 				</select>
-				<button style={{marginLeft: 10}} onClick={() => setSelection(selectRef.current?.value ?? '')}>
+				<button type="button" className="with-margin" onClick={handleSimulateError}>
 					Simulate error
 				</button>
-				<Error error={selection} />
+				<SimulatedError error={selection} />
 			</div>
 		</div>
 	);

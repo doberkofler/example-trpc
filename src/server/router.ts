@@ -1,9 +1,10 @@
-import {router, createContext} from './trpc.ts';
-import * as trpcExpress from '@trpc/server/adapters/express';
+import {createExpressMiddleware} from '@trpc/server/adapters/express';
+import {type Handler} from 'express';
 import {type Database} from './database.ts';
-import {getUsers, addUser, invalidParameter, throwError, throwTRPCError} from './route.ts';
+import {addUser, getUsers, invalidParameter, throwError, throwTRPCError} from './route.ts';
+import {createContext, router} from './trpc.ts';
 
-export const appRouter = router({
+const appRouter = router({
 	getUsers,
 	addUser,
 	invalidParameter,
@@ -13,8 +14,8 @@ export const appRouter = router({
 
 export type AppRouter = typeof appRouter;
 
-export const trpcExpressMiddleware = (database: Database) =>
-	trpcExpress.createExpressMiddleware({
+export const trpcExpressMiddleware = (database: Database): Handler =>
+	createExpressMiddleware({
 		router: appRouter,
 		createContext: (opts) => createContext(opts, database),
 	});

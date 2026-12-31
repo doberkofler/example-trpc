@@ -1,14 +1,17 @@
+import {createTRPCClient, httpBatchLink, routerType} from '@trpc/client';
 import {createTRPCContext} from '@trpc/tanstack-react-query';
-import {createTRPCClient, httpBatchLink, TRPCClientError} from '@trpc/client';
-import type {AppRouter} from '../server/router';
 import superjson from 'superjson';
-export {useQuery, useMutation} from '@tanstack/react-query';
+import {type AppRouter} from '../server/appRouterType';
 
-export {type AppRouter, TRPCClientError};
+export {useMutation, useQuery} from '@tanstack/react-query';
+export {TRPCClientError} from '@trpc/client';
 
-export const {TRPCProvider, useTRPC, useTRPCClient} = createTRPCContext<AppRouter>();
+const appRouterType = routerType<AppRouter>();
 
-export const client = createTRPCClient<AppRouter>({
+export const {TRPCProvider, useTRPC} = createTRPCContext({router: appRouterType});
+
+export const client = createTRPCClient({
+	router: appRouterType,
 	links: [
 		httpBatchLink({
 			url: '/api',
