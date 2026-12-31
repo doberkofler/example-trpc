@@ -1,14 +1,26 @@
-# An example on how to use tRPC together with TanStack React Query
+# example-trpc
 
-# Install
+An example of using tRPC together with TanStack React Query, React, and Express.
 
-- `pnpm install`
-- `pnpm run build`
+## Install
 
-# Run
+```bash
+pnpm install
+pnpm run build
+```
 
-- `pnpm run start`
+## Run
 
-# Verify
+```bash
+pnpm run start
+```
 
-- `pnpm run verify`
+## Verify
+
+```bash
+pnpm run verify
+```
+
+## License
+
+[MIT](LICENSE)
